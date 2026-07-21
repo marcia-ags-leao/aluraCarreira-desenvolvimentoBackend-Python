@@ -1,5 +1,16 @@
 import os
 
+restaurantList = [
+   {
+      "id": "1",
+      "name": "Café com Prosa",
+   },
+   {
+      "id": "2",
+      "name": "Churras do Gordo",
+   },
+]
+
 def show_restaurant_name():
   print('''
       █▀ ▄▀█ █▄▄ █▀█ █▀█   █▀▀ ▀▄▀ █▀█ █▀█ █▀▀ █▀ █▀
@@ -35,7 +46,13 @@ def invalid_option():
    main()
 
 def signning_restaurant():
-    print('Cadastrando...')
+    os.system('cls');
+    print('Cadastro de novos restaurantes\n')
+    restaurant_name = input('Informe o nome do restaurante que deseja cadastrar: ')
+    restaurantList.append(restaurant_name)
+    print(f'\nRestaurante {restaurant_name} cadastrado com sucesso')
+    input('\nDigite uma tecla para voltar ao menu principal.')
+    main()
 
 def listing_restaurant():
     print('Listando...')
